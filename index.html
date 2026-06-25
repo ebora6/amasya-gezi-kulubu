@@ -100,8 +100,8 @@
     padding:clamp(40px,7vh,72px) 0 16px}
 
   /* logo + döner pusula halkası (imza öğesi) */
-  .crest{position:relative;width:clamp(200px,44vw,300px);aspect-ratio:1;display:grid;place-items:center;
-    margin-bottom:clamp(10px,2.5vw,22px)}
+  .crest{position:relative;width:clamp(168px,40vw,288px);aspect-ratio:1;display:grid;place-items:center;
+    margin-bottom:clamp(8px,2.2vw,20px)}
   .crest .ring{position:absolute;inset:0;width:100%;height:100%;animation:spin 70s linear infinite}
   .crest .ring circle{fill:none;stroke:var(--ring);stroke-width:1;stroke-dasharray:3 10}
   .crest .ring .tick{stroke:rgba(255,255,255,.55);stroke-width:1.5}
@@ -118,7 +118,7 @@
     color:var(--muted);padding-left:.42em}
 
   h1{font-weight:800;line-height:1.04;letter-spacing:-.01em;
-    font-size:clamp(46px,13vw,94px);margin:.3em 0 0;
+    font-size:clamp(42px,12.5vw,90px);margin:.3em 0 0;
     background:linear-gradient(180deg,#fff 38%, #e7d8ff 100%);
     -webkit-background-clip:text;background-clip:text;color:transparent;
     text-shadow:0 2px 40px rgba(160,90,230,.25)}
@@ -132,6 +132,18 @@
     background:rgba(255,255,255,.03);backdrop-filter:blur(4px)}
   .chip b{color:var(--red);font-weight:700;margin-right:8px;-webkit-text-fill-color:var(--red)}
   .chip.g b{color:var(--green)}
+
+  /* geri sayım */
+  .count{display:flex;flex-wrap:nowrap;gap:clamp(8px,3vw,20px);
+    margin-top:clamp(20px,4.5vw,30px);justify-content:center;align-items:flex-start}
+  .unit{display:flex;flex-direction:column;align-items:center;gap:6px;
+    min-width:clamp(44px,12vw,58px)}
+  .unit .n{font-family:"Space Grotesk",monospace;font-weight:700;
+    font-size:clamp(26px,7.5vw,40px);line-height:1;font-variant-numeric:tabular-nums;color:#fff}
+  .unit .l{font-family:"Space Grotesk",monospace;font-size:clamp(9px,2.4vw,11px);
+    letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  .count .sep{font-weight:700;font-size:clamp(22px,6vw,32px);color:var(--ring);
+    line-height:1;margin-top:3px}
 
   footer{position:relative;z-index:2;flex:0 0 auto;width:100%;max-width:1100px;margin:0 auto;
     display:flex;justify-content:center;align-items:center;gap:12px;
@@ -196,10 +208,44 @@
       <span class="chip g"><b>›</b>Gezi</span>
       <span class="chip"><b>›</b>Etkinlik</span>
     </div>
+
+    <div class="count rise d4" id="count" aria-label="Lansmana kalan süre">
+      <div class="unit"><span class="n" id="d">35</span><span class="l">Gün</span></div>
+      <span class="sep">:</span>
+      <div class="unit"><span class="n" id="h">00</span><span class="l">Saat</span></div>
+      <span class="sep">:</span>
+      <div class="unit"><span class="n" id="m">00</span><span class="l">Dakika</span></div>
+      <span class="sep">:</span>
+      <div class="unit"><span class="n" id="s">00</span><span class="l">Saniye</span></div>
+    </div>
   </main>
 
   <footer>
     <span class="loc"><span class="pin"></span>Amasya, Türkiye</span>
   </footer>
+
+<script>
+  /* Açılış (lansman) tarihi — bugünden ~35 gün sonrası.
+     Değiştirmek istersen burayı düzenle (Türkiye saati, +03:00).
+     Tarih geçince sayaç otomatik gizlenir. */
+  const LAUNCH = "2026-07-30T20:00:00+03:00";
+
+  (function countdown(){
+    const target = new Date(LAUNCH).getTime();
+    const box = document.getElementById("count");
+    if (!box || isNaN(target)) return;
+    const pad = n => String(n).padStart(2,"0");
+    const set = (id,v) => { document.getElementById(id).textContent = v; };
+    function tick(){
+      const diff = target - Date.now();
+      if (diff <= 0){ box.style.display = "none"; return; }
+      set("d", Math.floor(diff/86400000));
+      set("h", pad(Math.floor(diff%86400000/3600000)));
+      set("m", pad(Math.floor(diff%3600000/60000)));
+      set("s", pad(Math.floor(diff%60000/1000)));
+    }
+    tick(); setInterval(tick,1000);
+  })();
+</script>
 </body>
 </html>
