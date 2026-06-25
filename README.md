@@ -14,10 +14,15 @@ amasya-gezi-kulubu/
    └─ apple-touch-icon.png
 ```
 
-## Düzenlemek için (index.html en altındaki `<script>`)
-1. **Instagram kullanıcı adı** — `IG_HANDLE` değişkenini değiştir (başında `@` olmadan).
-2. **Açılış tarihi / geri sayım** — `LAUNCH` değişkenini değiştir.
-   Geçmiş bir tarih ya da boş bırakırsan geri sayım otomatik gizlenir.
+## İçerik
+Sayfa tamamen statik; metinler doğrudan `index.html` içinde:
+- Başlık: **ÇOK YAKINDA**
+- Çipler: **TUR · GEZİ · ETKİNLİK**
+- Footer: **Amasya, Türkiye**
+
+Değiştirmek istediğin yazıyı `index.html` içinde bulup düzenlemen yeterli.
+Logoyu değiştireceksen `assets/logo.png` (ekranda görünen, şeffaf zeminli) dosyasını
+yenisiyle değiştir.
 
 ## Yerelde önizleme
 ```
